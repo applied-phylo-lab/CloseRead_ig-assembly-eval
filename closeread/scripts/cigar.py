@@ -123,7 +123,7 @@ def process_bam_file(bam_file_path, region_list_IGH, region_list_IGK, region_lis
         if not read.is_unmapped:
             mismatches, longindels, total_indel_length, soft_clipping, hard_clipping = calculate_mismatches(read)
             read_length = read.query_length
-            if mismatches != 0 & read_length != 0:
+            if mismatches != 0 and read_length != 0:
                 mismatch_rate = mismatches / read_length
             else:
                 mismatch_rate = 0
@@ -132,7 +132,7 @@ def process_bam_file(bam_file_path, region_list_IGH, region_list_IGK, region_lis
             start = read.reference_start
             end = read.reference_end
             mapping_quality = read.mapping_quality
-            if read_length != 0 & total_indel_length != 0:
+            if read_length != 0 and total_indel_length != 0:
                 indel_rate = total_indel_length / read_length
             else:
                 indel_rate = 0
